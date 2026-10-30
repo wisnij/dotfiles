@@ -46,6 +46,7 @@
  '(js-indent-level 2)
  '(kill-read-only-ok t)
  '(kill-whole-line t)
+ '(markdown-command "pandoc")
  '(markdown-header-scaling t)
  '(org-agenda-files (list org-directory))
  '(org-log-done 'time)
