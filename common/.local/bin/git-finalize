@@ -44,9 +44,16 @@ get_upstream () {
 
 old_upstream_ref=$(get_upstream)
 
-git checkout $master
+xgit () {
+    (
+        set -x
+        git "$@"
+    )
+}
+
+xgit checkout $master
 if [[ -n $old_upstream_ref ]]; then
-    git pull --prune
+    xgit pull --prune
 fi
 show_context
 
@@ -59,11 +66,11 @@ if [[ -n $old_upstream_ref && -z $upstream_ref ]]; then
 fi
 
 if ! confirm "Remove ${BRIGHT}${branch}${NORMAL}?"; then
-    git checkout "$branch"
+    xgit checkout "$branch"
     exit 1
 fi
 
-git branch --delete --force --verbose "$branch"
+xgit branch --delete --force --verbose "$branch"
 
 # check for lingering remote branch
 if [[ -n $upstream_ref ]]; then
@@ -71,7 +78,7 @@ if [[ -n $upstream_ref ]]; then
     echo
     if confirm "Remove upstream ${BRIGHT}${upstream_branch}${NORMAL}?"; then
         remote=${upstream_branch%%/*}
-        git push "$remote" --delete --verbose "$branch"
+        xgit push "$remote" --delete --verbose "$branch"
     fi
 fi
 
