@@ -23,8 +23,3 @@
         background-color: #f0f !important;
     }
 }
-
-body {
-    overflow: auto !important;
-    pointer-events: auto !important;
-}
