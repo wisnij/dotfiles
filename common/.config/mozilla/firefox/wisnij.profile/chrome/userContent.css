@@ -6,16 +6,19 @@
 /* Customize "reader view" theme */
 @-moz-document url-prefix("about:reader") {
     /* Not specifying these explicitly here so we don't break the layout settings dialog: */
-    /* width: 45em; */
-    /* font-size: 12pt; */
+    /* width: 40em; */
+    /* font-size: 18px; */
 
     body {
         background-color: #1d1d1d !important;
-        font-family: Verdana, Geneva, sans-serif !important;
     }
 
     body.dark {
         color: #c6c6c6 !important;
+    }
+
+    div.content p {
+        font-family: system-ui, sans-serif !important;
     }
 
     /* Quick way to verify that this file is being loaded */
