@@ -19,8 +19,18 @@ md_path=$(realpath "$md_file")
 hash=$(md5sum <<<"$md_path" | awk '{print $1}')
 html_file="${TMPDIR:-/tmp}/mdpreview.${hash}.html"
 
+pandoc_extra_css=$(cat <<'EOF'
+    <style>
+    pre {
+        overflow: visible;
+        width: max-content;
+    }
+    </style>
+EOF
+)
+
 if command -v pandoc >/dev/null; then
-    (set -x; pandoc -f markdown "$md_file" -t html --standalone -o "$html_file")
+    (set -x; pandoc -f markdown "$md_file" -t html --standalone -H <(printf '%s' "$pandoc_extra_css") -o "$html_file")
 elif command -v cmark >/dev/null; then
     (set -x; cmark "$md_file" > "$html_file")
 elif command -v markdown >/dev/null; then
