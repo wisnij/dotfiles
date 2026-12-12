@@ -2,6 +2,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
+  "remoteControlAtStartup": true,
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": [
