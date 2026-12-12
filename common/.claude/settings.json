@@ -1,7 +1,15 @@
 {
+  "agentPushNotifEnabled": true,
+  "model": "opus",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
   "permissions": {
     "defaultMode": "auto"
   },
+  "preferredNotifChannel": "terminal_bell",
   "remoteControlAtStartup": true,
   "spinnerVerbs": {
     "mode": "replace",
