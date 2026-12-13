@@ -9,7 +9,7 @@
 - Do not use em dashes (`—`) surrounded by spaces.  Either use an em dash with no
   spaces, or an en dash (`–`) with spaces.
 
-## Programming
+# Programming
 
 - Do not invent requirements.
 - Ask before adding a new project dependency.
@@ -18,7 +18,7 @@
 - If uncertain about intent, ask a clarifying question.
 - Respect existing project conventions.
 
-### Python
+## Python
 
 - Do not use `assert` in production code, only in tests.  Production code should throw
   exceptions instead.
@@ -26,7 +26,7 @@
   followed by adding explicit `cast`s, with `type: ignore` comments as a last resort
   only.
 
-## Markdown
+# Markdown
 
 - Always put at least one blank link between headings and any other text.
 - Always put a blank line before the first element of top-level lists.
