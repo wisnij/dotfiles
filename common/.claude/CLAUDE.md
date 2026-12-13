@@ -18,6 +18,12 @@
 - If uncertain about intent, ask a clarifying question.
 - Respect existing project conventions.
 
+## Bash
+
+- Only use all-caps variable names for environment variables. Anything set only
+  within the script should be lowercase.
+- Prefer `if [[ cond ]]; then ... fi` over `cond || ...`
+
 ## Python
 
 - Do not use `assert` in production code, only in tests.  Production code should throw
